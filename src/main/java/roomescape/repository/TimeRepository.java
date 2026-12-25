@@ -3,6 +3,7 @@ package roomescape.repository;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.jdbc.core.simple.SimpleJdbcInsert;
@@ -43,5 +44,10 @@ public class TimeRepository {
     public int delete(Long id) {
         String sql = "DELETE FROM time WHERE id = ?";
         return jdbcTemplate.update(sql, id);
+    }
+
+    public Optional<Time> findById(Long id) {
+        String sql = "SELECT id, time FROM time WHERE id = ?";
+        return jdbcTemplate.query(sql, timeRowMapper(), id).stream().findFirst();
     }
 }

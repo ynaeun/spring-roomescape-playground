@@ -8,6 +8,7 @@ import org.springframework.jdbc.core.RowMapper;
 import org.springframework.jdbc.core.simple.SimpleJdbcInsert;
 import org.springframework.stereotype.Repository;
 import roomescape.model.Reservation;
+import roomescape.model.Time;
 
 @Repository
 public class ReservationRepository {
@@ -23,23 +24,32 @@ public class ReservationRepository {
 
     private RowMapper<Reservation> reservationRowMapper() {
         return (rs, rowNum) -> new Reservation(
-                rs.getLong("id"),
+                rs.getLong("reservation_id"),
                 rs.getString("name"),
                 rs.getString("date"),
-                rs.getString("time")
+                new Time(rs.getLong("time_id"), rs.getString("time_value"))
         );
     }
 
     public List<Reservation> selectAll() {
-        String sql = "SELECT id, name, date, time FROM reservation";
+        String sql =  """
+            SELECT
+                r.id as reservation_id,
+                r.name,
+                r.date,
+                t.id as time_id,
+                t.time as time_value
+            FROM reservation as r
+            INNER JOIN time as t ON r.time_id = t.id
+            """;
         return jdbcTemplate.query(sql, reservationRowMapper());
     }
 
-    public Reservation insert(String name, String date, String time) {
+    public Reservation insert(String name, String date, Time time) {
         Map<String, Object> parameters = new HashMap<>();
         parameters.put("name", name);
         parameters.put("date", date);
-        parameters.put("time", time);
+        parameters.put("time_id", time.getId());
         Long newId = insertReservation.executeAndReturnKey(parameters).longValue();
         return new Reservation(newId, name, date, time);
     }

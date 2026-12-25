@@ -12,7 +12,7 @@ public class ViewController {
 
     @GetMapping("/reservation")
     public String createReservationView() {
-        return "reservation";
+        return "new-reservation";
     }
 
     @GetMapping("/time")
