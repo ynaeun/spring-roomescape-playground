@@ -32,16 +32,16 @@ public class ReservationRepository {
     }
 
     public List<Reservation> selectAll() {
-        String sql =  """
-            SELECT
-                r.id as reservation_id,
-                r.name,
-                r.date,
-                t.id as time_id,
-                t.time as time_value
-            FROM reservation as r
-            INNER JOIN time as t ON r.time_id = t.id
-            """;
+        String sql = """
+                SELECT
+                    r.id as reservation_id,
+                    r.name,
+                    r.date,
+                    t.id as time_id,
+                    t.time as time_value
+                FROM reservation as r
+                INNER JOIN time as t ON r.time_id = t.id
+                """;
         return jdbcTemplate.query(sql, reservationRowMapper());
     }
 

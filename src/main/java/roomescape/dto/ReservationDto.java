@@ -2,7 +2,6 @@ package roomescape.dto;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
-import roomescape.model.Time;
 
 public record ReservationDto(
         @NotBlank(message = "이름을 입력해주세요.")

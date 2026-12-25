@@ -27,7 +27,8 @@ public class ReservationService {
     public Reservation create(String name, String date, Long timeId) {
         Time time = timeRepository.findById(timeId)
                 .orElseThrow(NotFoundTimeException::new);
-        return reservationRepository.insert(name, date, time);    }
+        return reservationRepository.insert(name, date, time);
+    }
 
     public void delete(long id) {
         int removed = reservationRepository.delete(id);
