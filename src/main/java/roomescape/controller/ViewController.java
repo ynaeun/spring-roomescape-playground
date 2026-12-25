@@ -15,4 +15,8 @@ public class ViewController {
         return "reservation";
     }
 
+    @GetMapping("/time")
+    public String createTimeView() {
+        return "time";
+    }
 }
